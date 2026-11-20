@@ -1,16 +1,23 @@
-# React + Vite
+# Sayani Gain — Personal Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A minimalist, single-page portfolio web application designed to showcase personal projects, skills, experience, and contact details.
 
-Currently, two official plugins are available:
+🌐 **Live Site:** [portfolio-sayani-gain.vercel.app](https://portfolio-sayani-gain.vercel.app/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## 🎨 Design & UX Highlights
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+* **Clean Visual Hierarchy:** Generous whitespace and structured typography that keep the focus on featured work and readability.
+* **Smooth Anchor Navigation:** Single-page layout with persistent navigation for effortless section jumping.
+* **Responsive Layout:** Adapts seamlessly across desktop, tablet, and mobile viewports.
+* **Interactive Skill Showcase:** Organized cards with live demo links, source code references, and tech stack tags.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🧩 Core Sections
+
+1. **Home:** Introduction and cv.
+2. **About:** Role summary and social links.
+3. **Background:** Education, experience, core skills and tools.
+4. **Certificates:** Technical certificates.
