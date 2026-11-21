@@ -134,7 +134,7 @@ function PlaceholderArt({ variant = "home", className = "" }) {
 
 /**
  * Fixed, scroll-linked image stack. One overlay, one width animation
- * (fullscreen -> half panel), and a crossfade between every pair of
+ * (fullscreen -> one-third panel), and a crossfade between every pair of
  * adjacent section images as you scroll past each boundary.
  */
 function MorphingHero({ containerRef }) {
@@ -156,9 +156,9 @@ function MorphingHero({ containerRef }) {
       const maxPhase = HERO_VARIANTS.length - 1;
       const phase = Math.min(Math.max(root.scrollTop / vh, 0), maxPhase);
 
-      // Width: 100vw -> 50vw across phase 0 -> 1, then holds at 50vw.
+      // Width: 100vw -> 33.333vw across phase 0 -> 1, then holds.
       const shrink = Math.min(phase, 1);
-      overlay.style.width = `${100 - 50 * shrink}vw`;
+      overlay.style.width = `${100 - (200 / 3) * shrink}vw`;
 
       // Crossfade: current layer fades out, next layer fades in.
       const index = Math.floor(phase);
@@ -303,8 +303,8 @@ export default function Portfolio() {
         ))}
       </div>
 
-      {/* Scroll-linked shared image: shrinks Home -> About, then crossfades
-          between every later section as you scroll. Desktop only.
+      {/* Scroll-linked shared image: shrinks Home -> About (1/3 width), then
+          crossfades between every later section as you scroll. Desktop only.
           pointer-events-none lets wheel/trackpad scrolling reach the container. */}
       <MorphingHero containerRef={containerRef} />
 
@@ -346,17 +346,17 @@ export default function Portfolio() {
         >
           {/* Desktop only: transparent spacer — the real picture is the fixed
               MorphingHero settling into this slot. No image/space on mobile. */}
-          <div className="relative hidden md:block md:w-1/2 md:h-full overflow-hidden">
+          <div className="relative hidden md:block md:w-1/3 md:h-full overflow-hidden">
             <h2 className="absolute bottom-6 left-6 z-10 text-3xl sm:text-4xl font-semibold tracking-tight drop-shadow-lg">
               About
             </h2>
           </div>
-          <div className="relative z-10 w-full md:w-1/2 h-full flex flex-col justify-center px-8 sm:px-16 py-10 gap-8 bg-slate-950">
+          <div className="relative z-10 w-full md:w-2/3 h-full flex flex-col justify-center px-8 sm:px-16 py-10 gap-8 bg-slate-950">
             {/* Mobile-only title */}
             <h2 className="md:hidden text-3xl font-semibold tracking-tight">
               About
             </h2>
-            <div className="space-y-5 max-w-md">
+            <div className="space-y-5 max-w-xl">
               <p className="text-slate-200 leading-relaxed">
                 Sayani Gain is a systems associate and cloud explorer, building
                 foundations in
@@ -406,12 +406,12 @@ export default function Portfolio() {
           className="relative h-screen w-full snap-start flex flex-col md:flex-row"
         >
           {/* Desktop only: transparent spacer, same as About. */}
-          <div className="relative hidden md:block md:w-1/2 md:h-full overflow-hidden">
+          <div className="relative hidden md:block md:w-1/3 md:h-full overflow-hidden">
             <h2 className="absolute bottom-6 left-6 z-10 text-3xl sm:text-4xl font-semibold tracking-tight drop-shadow-lg">
               Background
             </h2>
           </div>
-          <div className="relative z-10 w-full md:w-1/2 h-full flex flex-col justify-center bg-slate-950 px-8 sm:px-16 py-10 overflow-hidden">
+          <div className="relative z-10 w-full md:w-2/3 h-full flex flex-col justify-center bg-slate-950 px-8 sm:px-16 py-10 overflow-hidden">
             {/* Mobile-only title */}
             <h2 className="md:hidden text-3xl font-semibold tracking-tight mb-6">
               Background
@@ -473,14 +473,14 @@ export default function Portfolio() {
         >
           <div className="flex-1 flex flex-col md:flex-row">
             {/* Left column: desktop only (sticky title over the hero image) */}
-            <div className="relative hidden md:flex md:w-1/2 md:h-screen md:sticky md:top-0 overflow-hidden flex-col justify-end p-16 z-20">
+            <div className="relative hidden md:flex md:w-1/3 md:h-screen md:sticky md:top-0 overflow-hidden flex-col justify-end p-16 z-20">
               <h2 className="text-4xl font-bold tracking-tight drop-shadow-lg">
                 Certificates
               </h2>
             </div>
 
             {/* Right column: Stacking certificate cards */}
-            <div className="w-full md:w-1/2 px-8 sm:px-32 py-12 md:py-32 flex flex-col gap-16 relative z-10">
+            <div className="w-full md:w-2/3 px-8 sm:px-32 py-12 md:py-32 flex flex-col gap-16 relative z-10">
               {/* Mobile-only title */}
               <h2 className="md:hidden text-3xl font-bold tracking-tight -mb-8 pt-16">
                 Certificates
@@ -496,7 +496,7 @@ export default function Portfolio() {
                     target={u.link || u.image ? "_blank" : undefined}
                     rel="noreferrer"
                     style={{ top: `${stickyTopOffset}px` }}
-                    className="sticky group flex flex-col w-full max-w-xs mx-auto rounded-3xl overflow-hidden border border-white/10 bg-slate-900 shadow-2xl hover:border-white/30 transition-all duration-300 transform hover:-translate-y-1"
+                    className="sticky group flex flex-col w-full max-w-md mx-auto rounded-3xl overflow-hidden border border-white/10 bg-slate-900 shadow-2xl hover:border-white/30 transition-all duration-300 transform hover:-translate-y-1"
                   >
                     {/* Certificate image */}
                     <div className="relative aspect-[4/3] w-full overflow-hidden bg-white shadow-2xl ">
