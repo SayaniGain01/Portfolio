@@ -47,13 +47,6 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: node-app
-      
-      - name: Login to Azure
-        uses: azure/login@v2
-        with:
-          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_12650E49F8E345FD858BB8D529056C1A }}
-          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_BC06A794D89046AB9211D85E2C9A3466 }}
-          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_8E7F316965574DD58B871E1F7C47A95D }}
 
       - name: 'Deploy to Azure Web App'
         id: deploy-to-webapp
@@ -61,5 +54,6 @@ jobs:
         with:
           app-name: 'myportfolio-webapp'
           slot-name: 'Production'
+          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
           package: .
           
