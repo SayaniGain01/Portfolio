@@ -30,10 +30,10 @@ const CV_URL = "/CV-SAYANI-GAIN.pdf";
 //   public/certs/az104.jpg
 // ---------------------------------------------------------------------------
 const HERO_IMAGES = {
-  home: "/images/background.png",
-  about: "/images/background.png",
-  work: "/images/background.png",
-  updates: "/images/background.png",
+  home: "/images/home.jpeg",
+  about: "/images/home.jpeg",
+  work: "/images/home.jpeg",
+  updates: "/images/home.jpeg",
 };
 
 const WORK_TABS = [
