@@ -32,8 +32,8 @@ const CV_URL = "/CV-SAYANI-GAIN.pdf";
 const HERO_IMAGES = {
   home: "/images/home.jpeg",
   about: "/images/home.jpeg",
-  work: "/images/home.jpeg",
-  updates: "/images/home.jpeg",
+  work: "/images/background.png",
+  updates: "/images/certificates.png",
 };
 
 const WORK_TABS = [
