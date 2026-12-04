@@ -33,7 +33,7 @@ const HERO_IMAGES = {
   home: "/images/home.jpeg",
   about: "/images/home.jpeg",
   work: "/images/background.png",
-  updates: "/images/certificates.png",
+  updates: "/images/background.png",
 };
 
 const WORK_TABS = [
