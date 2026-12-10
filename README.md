@@ -2,7 +2,7 @@
 
 A minimalist, single-page portfolio web application designed to showcase personal projects, skills, experience, and contact details.
 
-🌐 **Live Site:** [portfolio-sayani-gain.vercel.app](https://portfolio-sayani-gain.vercel.app/)
+🌐 **Live Site:** [sayanigain.online](https://portfolio-sayani-gain.vercel.app/)
 
 ---
 
